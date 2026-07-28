@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Etch-a-Sketch game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="button-circle">
+      <button onclick="resize()"id="reset-btn">Resize</button>
+    </div>
+    <div id="grid-container"></div>
+  </div>
+</body>
+<script>
+  let container = document.getElementById("grid-container")
+  let resetBtn = document.getElementById("reset-btn")
+  
+  function createGrid (size=16) {
+    container.innerHTML = '';
+    
+    container.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+    container.style.gridTemplateRows = `repeat(${size}, 1fr)`;
+    
+    for(let i = 0; i < size ** 2; i++){
+      let square = document.createElement("div")
+      square.classList.add("grid-square")
+      square.addEventListener("mouseover", () => {
+      const randomHex = '#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0');
+        square.style.backgroundColor = randomHex;
+      })
+    container.appendChild(square)
+    }
+  }
+  
+  function resize(){
+    const size = prompt("Masukkan ukuran grid:");
+
+    if (size === "" || size === null) {
+      alert("Masukkan angka terlebih dahulu!");
+    }else if(size > 100){
+      alert("maksimal size 100 mohon masukkan size yang kurang dari 100")
+    }
+    createGrid(size)
+  }
+  createGrid()
+</script>
+</html>
