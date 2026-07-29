@@ -10,14 +10,14 @@
 <body>
   <div class="container">
     <div class="button-circle">
-      <button onclick="resize()"id="reset-btn">Resize</button>
+      <button onclick="resize()"id="resize-btn">Resize</button>
     </div>
     <div id="grid-container"></div>
   </div>
 </body>
 <script>
   let container = document.getElementById("grid-container")
-  let resetBtn = document.getElementById("reset-btn")
+  let resizeBtn = document.getElementById("resize-btn")
   
   function createGrid (size=16) {
     container.innerHTML = '';
